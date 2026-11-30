@@ -120,7 +120,7 @@ jobs:
     name: Publish Core
     needs: [release-info, package-compatibility]
     runs-on: ubuntu-latest
-    environment: testpypi-core
+    environment: production
     permissions:
       id-token: write
     env:
@@ -144,10 +144,11 @@ jobs:
           repository-url: https://test.pypi.org/legacy/
 
   publish-api:
+    if: ${{ false }}
     name: Publish Node API
     needs: [release-info, package-compatibility, publish-core]
     runs-on: ubuntu-latest
-    environment: testpypi-api
+    environment: production
     permissions:
       id-token: write
     env:
@@ -174,7 +175,7 @@ jobs:
     name: Publish Node UI
     needs: [release-info, package-compatibility, publish-api]
     runs-on: ubuntu-latest
-    environment: testpypi-gui
+    environment: production
     permissions:
       id-token: write
     env:
