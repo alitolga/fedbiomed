@@ -120,7 +120,7 @@ jobs:
     name: Publish Core
     needs: [release-info, package-compatibility]
     runs-on: ubuntu-latest
-    environment: testpypi
+    environment: testpypi-core
     permissions:
       id-token: write
     env:
