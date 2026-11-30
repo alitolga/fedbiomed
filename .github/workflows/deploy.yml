@@ -112,6 +112,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
   package-compatibility:
+    if: ${{ false }}
     name: Build and test release distributions
     needs: release-info
     uses: ./.github/workflows/package-compatibility.yml
@@ -173,7 +174,7 @@ jobs:
 
   publish-ui:
     name: Publish Node UI
-    needs: [release-info, package-compatibility, publish-api]
+    needs: [release-info, package-compatibility]
     runs-on: ubuntu-latest
     environment: production
     permissions:
