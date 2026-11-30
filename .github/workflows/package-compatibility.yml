@@ -178,7 +178,6 @@ jobs:
           "$(dirname "$VENV_PYTHON")/fedbiomed" --help
           "$(dirname "$VENV_PYTHON")/fedbiomed-node-api" --help
           "$(dirname "$VENV_PYTHON")/fedbiomed-ui" --help
-          "$VENV_PYTHON" - <<'PY'
           import os
           # import sys
           # from importlib.metadata import distribution
