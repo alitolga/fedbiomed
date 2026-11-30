@@ -173,11 +173,13 @@ jobs:
           finally:
               if corrected != original:
                   wheel.write_bytes(original)
+          PY
           # End of temporary ITK wheel tag correction.
 
           "$(dirname "$VENV_PYTHON")/fedbiomed" --help
           "$(dirname "$VENV_PYTHON")/fedbiomed-node-api" --help
           "$(dirname "$VENV_PYTHON")/fedbiomed-ui" --help
+          "$VENV_PYTHON" - <<'PY'
           import os
           # import sys
           # from importlib.metadata import distribution
