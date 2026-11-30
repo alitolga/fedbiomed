@@ -119,7 +119,7 @@ jobs:
 
   publish-core:
     name: Publish Core
-    needs: [release-info, package-compatibility]
+    needs: [release-info]
     runs-on: ubuntu-latest
     environment: production
     permissions:
@@ -174,7 +174,7 @@ jobs:
 
   publish-ui:
     name: Publish Node UI
-    needs: [release-info, package-compatibility]
+    needs: [release-info, publish-core]
     runs-on: ubuntu-latest
     environment: production
     permissions:
